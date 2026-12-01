@@ -33,3 +33,6 @@ jobs:
       - name: Run Python file
         run: 
           python -m py_compile test.py
+          
+      - name: Validate YAML file
+        run: python validate.py
