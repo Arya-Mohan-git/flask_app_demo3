@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Simple Flask App{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>{% if name %}Hello, {{ name }}!{% else %}Welcome to Flask{% endif %}</h1>
+    <p class="subtitle">Your simple Flask application is up and running.</p>
+
+    <form method="get" action="{{ url_for('index') }}" class="greet-form">
+        <label for="name" class="sr-only">Your name</label>
+        <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="Enter your name"
+            value="{{ name }}"
+        >
+        <button type="submit">Greet</button>
+    </form>
+
+    <p class="links">
+        Health check endpoint: <a href="{{ url_for('health') }}"><code>/api/health</code></a>
+    </p>
+</section>
+{% endblock %}
