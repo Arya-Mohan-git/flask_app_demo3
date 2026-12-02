@@ -35,3 +35,6 @@ jobs:
           
       - name: Validate YAML file
         run: python validate.py
+      - name: Build Verification
+        run: |
+          python -c "from app import create_app; app = create_app(); print('Build Successful')"
