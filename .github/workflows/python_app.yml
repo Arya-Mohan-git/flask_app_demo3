@@ -30,9 +30,8 @@ jobs:
         run: |
           python -m py_compile app.py
       
-      - name: Run Python file
-        run: 
-          python -m py_compile test.py
+      - name: Run Unit tests
+        run: pytest
           
       - name: Validate YAML file
         run: python validate.py
